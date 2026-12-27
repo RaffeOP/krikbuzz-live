@@ -1,0 +1,25 @@
+{
+  "name": "krikbuzz-live",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Real-time cricket match centre with live scores, predictions, fan chat and match Q&A",
+  "type": "module",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "concurrently --names server,client --kill-others \"npm run dev --workspace server\" \"npm run dev --workspace client\"",
+    "build": "npm run build --workspaces --if-present",
+    "start": "npm run start --workspace server",
+    "test": "npm run test --workspaces --if-present",
+    "test:contract": "npm run test:contract --workspace server",
+    "test:load": "npm run test:load --workspace server"
+  },
+  "devDependencies": {
+    "concurrently": "10.1.0"
+  }
+}
