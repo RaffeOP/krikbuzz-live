@@ -1,0 +1,141 @@
+/* The look of the app. Tailwind turns every --color-* and --font-* below into classes such as
+   bg-side or text-ink, so components never repeat a colour or a font.
+
+   The idea: the colour of the page tells who is batting. Sky blue is India, canary yellow is
+   Australia, and when the innings changes, everything changes. A wicket turns the scoreboard
+   the red of a cricket ball for a moment.
+   Critical rule: these three colours are fields that dark ink stands on. They never carry small
+   text themselves, because yellow or sky blue letters on white cannot be read. */
+@import 'tailwindcss';
+
+/* A phone held sideways, or a very small one. The scoreboard keeps only the essentials. */
+@custom-variant short (@media (max-height: 600px));
+
+@theme {
+  --color-ink: #101b33;
+  --color-ink-soft: #4b5874;
+  --color-rule: #d5dce8;
+  --color-wash: #eef3fa;
+  --color-chalk: #fcfdff;
+
+  --color-india: #4aa3ff;
+  --color-australia: #ffc91f;
+  --color-cherry: #ff5d52;
+  /* Red for text on white. The cherry above is too light for that. */
+  --color-alarm: #b3261e;
+  --color-skin: #8a5a3b;
+
+  /* The team colours again, darker, for thin marks in charts on white. */
+  --color-india-mark: #1565d8;
+  --color-australia-mark: #b97a00;
+
+  /* Anek comes from Ek Type in Mumbai. The same design exists for Hindi, which fans write in the
+     chat, and its width can be changed: wide for the score, normal for everything else. */
+  --font-sans: 'Anek Latin', 'Anek Devanagari', system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-land: land 320ms var(--ease-out);
+  --animate-flood: flood 600ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* These two change with the match. App.tsx sets data-batting on the outermost element. */
+@theme inline {
+  --color-side: var(--side);
+  --color-fielding: var(--fielding);
+}
+
+[data-batting='india'] {
+  --side: var(--color-india);
+  --fielding: var(--color-australia);
+}
+
+[data-batting='australia'] {
+  --side: var(--color-australia);
+  --fielding: var(--color-india);
+}
+
+/* A new colour rises over the scoreboard from the ground up. */
+@keyframes flood {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* The newest line of the feed settles into place. */
+@keyframes land {
+  from {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    overflow-x: clip;
+    overscroll-behavior: none;
+  }
+
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background: var(--color-chalk);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  /* One focus ring everywhere. The light gap keeps it visible on every one of the colours. */
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-chalk);
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-chalk);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-ink-soft) transparent;
+  }
+}
+
+/* Every digit takes the same width, so 111 and 128 end at the same place. */
+@utility figures {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Keeps the lowest row above the home bar of phones without a home button. */
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* For people who asked their device for less motion. The umpire checks this setting himself and
+   then takes his pose without moving. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

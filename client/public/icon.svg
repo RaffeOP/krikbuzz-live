@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#4aa3ff"/>
+  <g transform="translate(18 -2) scale(0.793)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M232 306Q300 276 368 306L392 680H208Z" fill="#fcfdff" stroke="#101b33" stroke-width="8"/>
+    <path d="M264 292L300 372L336 292Q300 280 264 292Z" fill="#101b33" stroke="#101b33" stroke-width="8"/>
+    <path d="M288 294h24l-5 18l9 44l-16 22l-16 -22l9 -44z" fill="#ffc91f"/>
+    <circle cx="300" cy="228" r="42" fill="#8a5a3b" stroke="#101b33" stroke-width="8"/>
+    <path d="M264 222h72v8a16 16 0 0 1 -32 2h-8a16 16 0 0 1 -32 -2z" fill="#101b33"/>
+    <path d="M258 204V184a22 22 0 0 1 22 -22h40a22 22 0 0 1 22 22v20z" fill="#fcfdff" stroke="#101b33" stroke-width="8"/>
+    <path d="M258 184h84v18h-84z" fill="#ffc91f" stroke="#101b33" stroke-width="8"/>
+    <rect x="222" y="200" width="156" height="16" rx="8" fill="#fcfdff" stroke="#101b33" stroke-width="8"/>
+    <path d="M242.0 318.0L222.0 224.1L215.5 130.3" stroke="#101b33" stroke-width="60"/><path d="M242.0 318.0L222.0 224.1L215.5 130.3" stroke="#fcfdff" stroke-width="44"/>
+    <path d="M358.0 318.0L378.0 224.1L384.5 130.3" stroke="#101b33" stroke-width="60"/><path d="M358.0 318.0L378.0 224.1L384.5 130.3" stroke="#fcfdff" stroke-width="44"/>
+    <circle cx="215.5" cy="130.3" r="22" fill="#8a5a3b" stroke="#101b33" stroke-width="8"/>
+    <circle cx="384.5" cy="130.3" r="22" fill="#8a5a3b" stroke="#101b33" stroke-width="8"/>
+  </g>
+</svg>
