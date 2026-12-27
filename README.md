@@ -2,6 +2,8 @@
 
 A live cricket match centre for the phone. The score, a ball-by-ball feed with commentary, over predictions with a leaderboard, fan chat, and a box where you can ask questions about the match by typing or speaking.
 
+**Live app:** https://krikbuzzserver-production-04ba2765.up.railway.app
+
 A simulator plays a demo match without end, one ball every 2.5 seconds, so there is always something to watch.
 
 ## The umpire
@@ -69,11 +71,10 @@ The last two need a running server. They use http://localhost:3000 unless you se
 TARGET_URL=https://your-app.example npm run test:contract
 ```
 
-Results from 27 December 2026, on a MacBook with the database in the cloud:
+Results from 27 December 2026:
 
-- The contract test passed 21 of 21 checks.
-- In the load test, 50 fans received each ball within 3 ms of each other. From the request to the last fan it took between 394 and 466 ms, and most of that was saving the ball in Postgres.
-- The 10 fans who dropped out got every ball they had missed, in order and without doubles.
+- **Local MacBook (cloud DB):** 21 of 21 contract checks passed; 50 fans received each ball within 3 ms of each other (394–466 ms from request to last fan), and 10 dropped fans caught up with zero gaps or doubles.
+- **Live Railway deploy (`https://krikbuzzserver-production-04ba2765.up.railway.app`):** 21 of 21 contract checks passed; 50 concurrent WebSocket fans received balls 180–182 within 305–442 ms first-to-last fan (650–773 ms request-to-last across the internet), and 10 dropped fans at ball 182 reconnected cleanly with missed balls 183–185 in order.
 
 ## Features
 
@@ -101,7 +102,7 @@ Results from 27 December 2026, on a MacBook with the database in the cloud:
 - The admin login for the demo is public, so anyone can bowl balls in the demo match. For a real match, change that password.
 - The number of open WebSocket connections per visitor is not limited.
 - The automated tests cover sending wicket alerts and showing them, but not the delivery to a real phone. That has to be tried by hand.
-- Neon's free plan is too small for a match that never stops. The balls alone use up its 5 GB of monthly traffic in about 13 days.
+- Neon's free plan is too small for a match that never stops. The balls alone use up its 5 GB of monthly traffic in about 13 days. The live deployment runs on Railway Postgres instead.
 
 ## AI usage log
 
