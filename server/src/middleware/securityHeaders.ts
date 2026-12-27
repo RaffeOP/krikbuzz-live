@@ -5,13 +5,13 @@
 import type { RequestHandler } from 'express';
 
 // The Google addresses are for the fonts. They are also in connect-src because the service worker
-// fetches the fonts for offline use. 'self' includes our own WebSocket.
+// fetches the fonts for offline use. ws:/wss: allows Safari to connect WebSockets cleanly.
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   "style-src 'self' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
   "img-src 'self' data:",
-  "connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com",
+  "connect-src 'self' ws: wss: https://fonts.googleapis.com https://fonts.gstatic.com",
   "object-src 'none'",
   "form-action 'self'",
   "frame-ancestors 'none'",
