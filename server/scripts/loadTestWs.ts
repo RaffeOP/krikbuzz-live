@@ -128,8 +128,18 @@ const fans: Fan[] = [];
 try {
   console.log(`Load test against ${SOCKET_URL}`);
   const adminToken = await getAdminToken();
+  // Read the latest seq already in Postgres so we wait until all 50 sockets finish
+  // downloading their historical replay before measuring live ball-delivery latency.
+  const { body: existingBody } = await call('/matches/demo/balls?since=0');
+  const existingBalls = z
+    .object({ balls: z.array(z.object({ seq: z.number().int() })) })
+    .parse(existingBody).balls;
+  const replayTargetSeq = existingBalls.at(-1)?.seq ?? 0;
+
   fans.push(...(await Promise.all(Array.from({ length: FAN_COUNT }, () => connectFan(0)))));
-  await waitFor('the replay', () => fans.every((fan) => fan.seqs.length > 0));
+  await waitFor('the replay', () =>
+    fans.every((fan) => fan.seqs.length > 0 && (fan.seqs.at(-1) ?? 0) >= replayTargetSeq),
+  );
   console.log(`${fans.length} fans connected, each with the match so far`);
 
   await measureDelivery(fans, adminToken);
